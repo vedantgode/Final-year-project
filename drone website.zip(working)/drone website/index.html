@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Drone Website</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    html { scroll-behavior: smooth; }
+    section { scroll-margin-top: 80px; }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <h1 class="logo-text"><i class="fa-solid fa-fan"></i> GEO-TRACK</h1>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="#hero" class="nav-link">Home</a></li>
+        <li><a href="#stream" class="nav-link">Stream</a></li>
+        <li><a href="#data" class="nav-link">Data</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-text">
+      <h2>Real-time Drone Tracking</h2>
+      <p>Monitor, analyze, and control your drone with live geolocation updates. Designed for smart agriculture, surveillance, and disaster response.</p>
+    </div>
+    <div class="hero-img">
+      <img src="i.jpg" alt="Drone Image"/>
+    </div>
+  </section>
+
+  <!-- Stream Section -->
+  <section class="stream" id="stream">
+    <div class="stream-wrapper">
+      <h2 class="stream-title"><i class="fa-solid fa-wifi"></i> Live Drone Stream</h2>
+      <p class="stream-description">Experience the real-time aerial view from the drone directly on your screen.</p>
+      <div class="stream-card">
+        <iframe 
+          src="http://52.66.237.31:8080/"
+          title="Drone Live Stream"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Section -->
+  <section class="data" id="data">
+    <h2 class="data-title"><i class="fa-solid fa-database"></i> Live Drone Data</h2>
+    <div class="data-grid">
+      <div class="data-box">
+        <i class="fa-solid fa-arrow-up"></i>
+        <h3>Altitude</h3>
+        <p id="altitude">Loading...</p>
+      </div>
+      <div class="data-box">
+        <i class="fa-solid fa-location-crosshairs"></i>
+        <h3>Longitude</h3>
+        <p id="longitude">Loading...</p>
+      </div>
+      <div class="data-box">
+        <i class="fa-solid fa-location-dot"></i>
+        <h3>Latitude</h3>
+        <p id="latitude">Loading...</p>
+      </div>
+      <div class="data-box">
+        <i class="fa-solid fa-wind"></i>
+        <h3>Speed</h3>
+        <p id="wind">Loading...</p>
+      </div>
+      <div class="data-box">
+        <i class="fa-solid fa-gauge-high"></i>
+        <h3>Battery</h3>
+        <p id="rpm">Loading...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <h2>About Us</h2>
+    <div class="about-list">
+      <div class="about-box">
+        <i class="fa-solid fa-building"></i>
+        <h3>Company Name</h3>
+        <p>Cojag Technology</p>
+      </div>
+      <div class="about-box">
+        <i class="fa-solid fa-person-chalkboard"></i>
+        <h3>Guide</h3>
+        <p>Nishat Afroz Faizee</p>
+      </div>
+      <div class="about-box">
+        <i class="fa-solid fa-user-group"></i>
+        <h3>Group Members</h3>
+        <p>
+          Aparna Agade – 22003009<br>
+          Atharva Donadkar – 22003031<br>
+          Vedant Gode – 22003006<br>
+          Ajinkya Mandwekar – 2203038
+        </p>
+      </div>
+      <div class="about-box">
+        <i class="fa-solid fa-user-graduate"></i>
+        <h3>Final Year Project</h3>
+        <p>
+          <strong>College:</strong> St. Vincent Pallotti College of Engineering & Technology<br>
+          <strong>Department:</strong> Electronics and Telecommunication<br>
+          <strong>Batch:</strong> 2022–2026
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔥 LIVE GPS DATA SCRIPT -->
+  <script>
+    function fetchGPS() {
+      fetch("http://localhost:5000/gps")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("latitude").innerText = data.lat.toFixed(6) + "°";
+          document.getElementById("longitude").innerText = data.lon.toFixed(6) + "°";
+          document.getElementById("altitude").innerText = data.alt + " m";
+          document.getElementById("wind").innerText = data.speed + " m/s";
+          document.getElementById("rpm").innerText = data.battery + " %";
+        })
+        .catch(err => console.log("GPS Fetch Error:", err));
+    }
+
+    setInterval(fetchGPS, 1000);
+  </script>
+
+</body>
+</html>
